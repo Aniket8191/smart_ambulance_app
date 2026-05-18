@@ -1,0 +1,41 @@
+name: smart_ambulance_app
+description: "A new Flutter project."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.9.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  firebase_core: ^4.7.0
+  cloud_firestore: ^6.3.0
+  geolocator: ^14.0.2
+  url_launcher: ^6.3.2
+  async: ^2.13.1
+  google_maps_flutter: ^2.14.2
+  http: ^1.2.1
+  flutter_dotenv: ^5.2.1 # Added for managing API keys safely
+  
+  # Updated versions for compatibility
+  flutter_polyline_points: ^2.1.0
+  google_maps_webservice: ^0.0.20-nullsafety.5
+
+# This section forces all packages to use a compatible http version
+dependency_overrides:
+  http: ^1.2.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/ambulance_icon.png 
+    - .env # Added to register your environment configuration file
