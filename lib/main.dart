@@ -9,6 +9,7 @@ import 'package:flutter_polyline_points/flutter_polyline_points.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:flutter_dotenv/flutter_dotenv.dart'; // 1. Added Import for managing hidden keys
+import 'login_screen.dart'; // for jumping into the login screen
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -37,7 +38,7 @@ class SmartAmbulanceApp extends StatelessWidget {
         ),
         useMaterial3: true,
       ),
-      home: const RoleSelectionScreen(),
+      home: const ResponsiveLoginScreen(),
     );
   }
 }
@@ -144,6 +145,7 @@ class RoleSelectionScreen extends StatelessWidget {
 }
 
 // --- 2. DRIVER DASHBOARD ---
+// --- 2. DRIVER DASHBOARD (CONSISTENT DESIGN WORK) ---
 class DriverDashboard extends StatefulWidget {
   const DriverDashboard({super.key});
   @override
@@ -152,9 +154,7 @@ class DriverDashboard extends StatefulWidget {
 
 class _DriverDashboardState extends State<DriverDashboard> {
   String _severity = "Medium";
-  final TextEditingController _contactController = TextEditingController(
-    text: "+91 ",
-  );
+  final TextEditingController _contactController = TextEditingController(text: "+91 ");
 
   @override
   void dispose() {
@@ -165,85 +165,99 @@ class _DriverDashboardState extends State<DriverDashboard> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFF0B192E), // Explicit consistency background
       appBar: AppBar(
-        title: const Text("Emergency Setup"),
-        backgroundColor: Colors.red,
+        title: const Text("Emergency Setup", style: TextStyle(fontWeight: FontWeight.bold)),
+        backgroundColor: const Color(0xFF112240),
         foregroundColor: Colors.white,
+        elevation: 0,
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          children: [
-            const Icon(Icons.emergency_share, size: 80, color: Colors.red),
-            const SizedBox(height: 20),
-            const Text(
-              "PREPARE MISSION",
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+      body: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: Container(
+            constraints: const BoxConstraints(maxWidth: 450), // Matches Login Screen width limit
+            padding: const EdgeInsets.all(24),
+            decoration: BoxDecoration(
+              color: const Color(0xFF162A49), // Login screen card color
+              borderRadius: BorderRadius.circular(12), // Enforced radius rules
+              border: Border.all(color: Colors.redAccent.withOpacity(0.2), width: 1),
             ),
-            const Divider(height: 40),
-            const Text(
-              "SELECT EMERGENCY LEVEL",
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-            ),
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 8,
-              alignment: WrapAlignment.center,
-              children: ["Low", "Medium", "Critical"].map((s) {
-                return ChoiceChip(
-                  label: Text(s),
-                  selected: _severity == s,
-                  selectedColor: s == "Critical" ? Colors.red : Colors.orange,
-                  onSelected: (val) => setState(() => _severity = s),
-                );
-              }).toList(),
-            ),
-            const SizedBox(height: 24),
-            TextField(
-              controller: _contactController,
-              keyboardType: TextInputType.phone,
-              decoration: const InputDecoration(
-                labelText: "Driver Contact Number",
-                border: OutlineInputBorder(),
-                prefixIcon: Icon(Icons.phone),
-              ),
-            ),
-            const SizedBox(height: 40),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.red,
-                minimumSize: const Size(double.infinity, 60),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.emergency_share, size: 70, color: Colors.redAccent),
+                const SizedBox(height: 16),
+                const Text(
+                  "PREPARE MISSION",
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, letterSpacing: 1.2, color: Colors.white),
                 ),
-              ),
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => MissionDetailsScreen(
-                      severity: _severity,
-                      contact: _contactController.text,
-                    ),
+                const Divider(height: 32, color: Color(0xFF1E3A5F)),
+                
+                const Text(
+                  "SELECT EMERGENCY LEVEL",
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Colors.white70),
+                ),
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 8,
+                  children: ["Low", "Medium", "Critical"].map((s) {
+                    final isSelected = _severity == s;
+                    return ChoiceChip(
+                      label: Text(s, style: TextStyle(color: isSelected ? Colors.white : Colors.grey)),
+                      selected: isSelected,
+                      selectedColor: s == "Critical" ? Colors.redAccent : Colors.orangeAccent,
+                      backgroundColor: const Color(0xFF0B192E),
+                      onSelected: (val) => setState(() => _severity = s),
+                    );
+                  }).toList(),
+                ),
+                const SizedBox(height: 24),
+                
+                TextFormField(
+                  controller: _contactController,
+                  keyboardType: TextInputType.phone,
+                  style: const TextStyle(color: Colors.white),
+                  decoration: InputDecoration(
+                    labelText: "Driver Contact Number",
+                    labelStyle: const TextStyle(color: Colors.grey),
+                    prefixIcon: const Icon(Icons.phone, color: Colors.grey),
+                    enabledBorder: const OutlineInputBorder(borderSide: BorderSide(color: Color(0xFF1E3A5F))),
+                    focusedBorder: const OutlineInputBorder(borderSide: BorderSide(color: Colors.redAccent)),
                   ),
-                );
-              },
-              child: const Text(
-                "PROCEED TO DESTINATION",
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
                 ),
-              ),
+                const SizedBox(height: 32),
+                
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.redAccent,
+                    minimumSize: const Size(double.infinity, 55),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  ),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => MissionDetailsScreen(
+                          severity: _severity,
+                          contact: _contactController.text,
+                        ),
+                      ),
+                    );
+                  },
+                  child: const Text(
+                    "PROCEED TO DESTINATION",
+                    style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
+                  ),
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );
   }
 }
-
 class MissionDetailsScreen extends StatefulWidget {
   final String severity;
   final String contact;

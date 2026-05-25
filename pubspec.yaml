@@ -23,6 +23,7 @@ dependencies:
   # Updated versions for compatibility
   flutter_polyline_points: ^2.1.0
   google_maps_webservice: ^0.0.20-nullsafety.5
+  firebase_auth: ^6.5.1
 
 # This section forces all packages to use a compatible http version
 dependency_overrides:
